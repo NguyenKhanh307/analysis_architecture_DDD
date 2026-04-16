@@ -1,0 +1,26 @@
+version: '3.8'
+
+services:
+  auth-server:
+    build:
+      context: .
+      dockerfile: AuthServer/Dockerfile
+    ports:
+      - "8083:8083"
+    networks:
+      - ddd-network
+
+  customer-app:
+    build:
+      context: .
+      dockerfile: Application/Dockerfile
+    ports:
+      - "8080:8080"
+    networks:
+      - ddd-network
+    depends_on:
+      - auth-server
+
+networks:
+  ddd-network:
+    driver: bridge
